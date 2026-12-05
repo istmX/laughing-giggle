@@ -17,6 +17,9 @@
 - Avoid card grids for skill lists in this project. The editorial row list is the established vocabulary.
 - Commands must remain selectable, so the command text is not wrapped in the copy button.
 
+### Not found
+- `app/not-found.tsx` is the custom 404 page. It uses the navbar, footer, cat doodle, and four start point links. Unmatched routes return HTTP 404 and render this page.
+
 ### Skill usage examples
 - `lib/skill-usage.ts` holds 2-3 prompts for each of the 42 installable skills. `istm-workflow` is deliberately absent: it is an install command, not an invokable skill. The suite page explains installing once and invoking `/istm-<name>` guides.
 - Usage examples render the `/skill-name` command and the prompt inline on one line.

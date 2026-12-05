@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export function TitleScribbleUnderline() {
   return (
@@ -161,7 +162,7 @@ export function Doodle({
       strokeWidth="1.35"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`text-accent/75 h-8 w-8 shrink-0 overflow-visible ${className}`}
+      className={cn("text-accent/75 h-8 w-8 shrink-0 overflow-visible", className)}
     >
       {paths[kind]}
     </svg>
@@ -174,7 +175,7 @@ export function PaperHeartDoodle({ className = "" }: { className?: string }) {
       aria-hidden="true"
       viewBox="0 0 40 40"
       fill="none"
-      className={`text-[color:var(--doodle-love)] h-8 w-8 shrink-0 overflow-visible ${className}`}
+      className={cn("text-[color:var(--doodle-love)] h-8 w-8 shrink-0 overflow-visible", className)}
     >
       <path
         d="M20 34C11 28 6 22 6 15c0-5 4-8 8-8 3 0 5 2 6 4 1-2 3-4 6-4 4 0 8 3 8 8 0 7-5 13-14 19Z"
@@ -214,7 +215,7 @@ export function ScribbleArrow({
       aria-hidden="true"
       viewBox="0 0 28 26"
       fill="none"
-      className={`text-accent/75 h-4 w-4 shrink-0 overflow-visible ${className}`}
+      className={cn("text-accent/75 h-4 w-4 shrink-0 overflow-visible", className)}
     >
       <path
         d={paths[direction]}
