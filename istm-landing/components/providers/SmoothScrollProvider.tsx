@@ -21,10 +21,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   return (
     <ReactLenis 
       root 
-      options={{ 
-        lerp: 0.08, // The lower the lerp, the smoother/heavier the scroll
-        duration: 1.5, 
-        smoothWheel: true 
+      options={{
+        lerp: 0.14,
+        smoothWheel: true,
+        wheelMultiplier: 1,
       }}
     >
       {children}

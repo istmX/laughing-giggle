@@ -1,0 +1,88 @@
+# IstmXSkills - Modular Engineering Skills for AI Agents
+> Built by Aryan (istmx). Developer identity and portfolio: https://www.istmx.xyz/
+> Documentation and skills catalog: https://skills.istmx.xyz
+> 22 core skills + 20 workflow guides + 1 workflow suite overview = 43 documented entries.
+
+## What is IstmXSkills?
+IstmXSkills is a modular framework for AI coding agents. Agents install focused skills instead of guessing project structure. Each skill gives the agent architecture, code quality, testing, backend, security, or operations rules inside the repository. The framework works with any Markdown based coding agent and does not depend on a specific IDE.
+
+## Installation
+Install one or more skills:
+`npx @istmx/skills <skill-name> [--project | --global]`
+
+List the catalog:
+`npx @istmx/skills --list`
+
+Install all twenty workflow guides in one command:
+`npx @istmx/skills install istm-workflow`
+
+## The 22 core skills
+1. `istmx-architecture` — Root project-overview.md, architecture.md, non-destructive AGENTS.md, and progress.md.
+2. `istmx-brainstorming` — Socratic intent discovery, approach trade-offs, design doc gate, and builder check.
+3. `istmx-planning` — Bite-sized implementation plans, exact file paths, interfaces, and task execution scripts.
+4. `istmx-multi-agent` — Subagent-driven development, parallel dispatch, worktree isolation, and dual review.
+5. `istmx-diagnose-agent` — Forensic agent session diagnostics, stumbles, repeated work, and token cost analysis.
+6. `istmx-harness-audit` — AI agent harness audit across 6 Software Factory Stations and the L0-L5 Autonomy Ladder.
+7. `istmx-clean-code` — 0-10 craftsmanship framework, naming, guard clauses, error handling, and Kent Beck simple design.
+8. `istmx-refactoring` — Safe green-to-green refactoring, smell catalog, and simplifying conditionals.
+9. `istmx-legacy-code` — Legacy change algorithm, seams, characterization tests, and dependency breaking.
+10. `istmx-pragmatic-eng` — Orthogonality, tracer bullets, Design by Contract, reversibility, and estimation.
+11. `istmx-tdd-verify` — Iron-Law TDD, systematic root-cause debugging, 3-fix breaker, and fresh verification gate.
+12. `istmx-code-review` — SHA-bounded code review, technical pushback, ADRs, design docs, and review_checklist.py.
+13. `istmx-backend-patterns` — Quantitative scaling cutoffs, EXPLAIN ANALYZE, zero-downtime migrations, and resilience.
+14. `istmx-system-design` — 4-step system design, capacity math, building blocks, DB scaling, and worked examples.
+15. `istmx-ddia-systems` — Data models, storage engines, replication, partitioning, transactions, and chaos engineering.
+16. `istmx-ddd` — Ubiquitous language, bounded contexts, aggregates, domain events, and strategic design.
+17. `istmx-postgres-design` — PostgreSQL table design, indexing, partitioning, and SQL optimization patterns.
+18. `istmx-security-audit` — Auth and session hardening, IDOR and SSRF prevention, STRIDE threat modeling, and secret scans.
+19. `istmx-devops` — CI/CD pipelines, Docker, Kubernetes, rollbacks, observability, and incident triage.
+20. `istmx-ml-engineering` — Classical ML, dataset triage, RAG, fine-tuning, evals, and GPU memory scripts.
+21. `istmx-tech-docs` — Developer docs, API references, procedures, release notes, and code-verified doc audits.
+22. `istmx-team-topologies` — Conway's law, 4 team types, interaction modes, cognitive load, and fracture planes.
+
+## The 20 workflow guides
+1. `istm-scope` — Keeps a coarse, living plan of what to build next.
+2. `istm-audit` — Seeds the .istm-context/ files every later skill reads.
+3. `istm-craft` — Turns a feature request into a spec bound to your rules.
+4. `istm-autoplan` — Runs the plan reviews in one pass with recorded decisions.
+5. `istm-cso` — Reviews a plan through a security lens.
+6. `istm-eng-review` — Reviews a plan with an engineering manager's eye.
+7. `istm-develop` — Builds the feature from an approved spec.
+8. `istm-design-review` — Catches visual inconsistency and fixes it.
+9. `istm-debug` — Finds the root cause and applies the smallest fix.
+10. `istm-test` — Writes tests for the code you just changed.
+11. `istm-check` — Proves behavior and reviews the diff before you merge.
+12. `istm-ship` — Merges, tests, reviews, and opens the PR.
+13. `istm-release` — Updates the docs after a ship.
+14. `istm-document` — Writes the prose around a change from the real diff.
+15. `istm-sync` — Brings durable context back in line with the code.
+16. `istm-health` — A code quality dashboard for the current repo.
+17. `istm-review` — Finds what to delete, not what to add.
+18. `istm-debt` — Collects deliberate shortcuts into one debt ledger.
+19. `istm-gain` — Shows the measured impact of the workflow.
+20. `istm-qa` — Tests a web app end to end and fixes what it finds.
+
+## Root truth files
+Project context lives in root level files:
+1. `project-overview.md`: product scope and domain.
+2. `architecture.md`: stack, module boundaries, schemas, and flows.
+3. `AGENTS.md`: operational rules, updated non destructively inside marker blocks.
+4. `progress.md`: decisions, phases, and task state.
+
+The older .istm-context/ folder and the all in one init command are deprecated.
+
+## Principles
+1. Keep skills small and independently installable.
+2. Prefer root level truth over hidden context folders.
+3. Verify behavior with real commands before claiming completion.
+4. Read live documentation when a prompt supplies a URL so stale training data does not drive decisions.
+5. Keep generated output under the user's control. The author is Aryan (istmx).
+
+## Sponsorship
+Sponsors are featured on the IstmXSkills home page after details are confirmed together.
+
+## SEO and routing
+The Next.js App Router provides dynamic app/sitemap.ts and app/robots.ts. The sitemap lists every documented skill page under /docs. Static public sitemap and robots files are intentionally avoided.
+
+---
+*Context for LLMs and AI agents working with the IstmXSkills repository. More about the author: https://www.istmx.xyz/*

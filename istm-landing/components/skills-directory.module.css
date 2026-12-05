@@ -1,0 +1,57 @@
+.tabsScroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(
+    to right,
+    black 0,
+    black calc(100% - 20px),
+    transparent 100%
+  );
+}
+
+.tabsScroller::-webkit-scrollbar {
+  display: none;
+}
+
+.rowTitle {
+  transition: color 150ms ease-out;
+}
+
+.rowArrow {
+  opacity: 0.45;
+  transform: translateX(0);
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out,
+    color 150ms ease-out;
+}
+
+@media (hover: hover) {
+  .rowArrow {
+    opacity: 0;
+  }
+
+  .skillRow:hover .rowTitle,
+  .skillRow:focus-visible .rowTitle {
+    color: var(--accent);
+  }
+
+  .skillRow:hover .rowArrow,
+  .skillRow:focus-visible .rowArrow {
+    opacity: 1;
+    transform: translateX(3px);
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowTitle,
+  .rowArrow {
+    transition: color 150ms ease-out, opacity 150ms ease-out;
+  }
+
+  .skillRow:hover .rowArrow,
+  .skillRow:focus-visible .rowArrow {
+    transform: none;
+  }
+}

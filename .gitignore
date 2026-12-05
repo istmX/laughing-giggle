@@ -165,3 +165,6 @@ qdrant_storage/
 .augment
 .aider_desk
 .agents
+
+# Local reference clone of the skills repo (not part of the landing site)
+skills/

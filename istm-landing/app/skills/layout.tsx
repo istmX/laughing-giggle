@@ -1,14 +1,32 @@
 import type { Metadata } from "next";
+import {
+  CORE_SKILL_COUNT,
+  SITE_NAME,
+  SITE_URL,
+  SKILLS_DESCRIPTION,
+  SKILL_INVENTORY,
+  WORKFLOW_SKILL_COUNT,
+} from "@/lib/site-metadata";
 
 export const metadata: Metadata = {
-  title: "Claude Code AI Skills & Agentic Cursor Rules | ISTM",
-  description: "Explore the complete library of Agentic AI skills for Claude Code, Cursor, and Windsurf. Generate deterministic UI/UX and backend architectures.",
-  keywords: ["istm skills", "ai orchestrator", "cursor rules", "agentic skills", "ai workflow", "god mode command"],
+  title: `Skills | ${SITE_NAME}`,
+  description: SKILLS_DESCRIPTION,
+  keywords: [
+    SITE_NAME,
+    "istmx skills",
+    "agentic skills",
+    "AI coding agents",
+    "cursor skills",
+    "claude code skills",
+    `${CORE_SKILL_COUNT} engineering skills`,
+    `${WORKFLOW_SKILL_COUNT} workflow guides`,
+    ...SKILL_INVENTORY.map((entry) => entry.name),
+  ],
   openGraph: {
-    title: "Claude Code AI Skills & Agentic Cursor Rules | ISTM",
-    description: "Explore the complete library of Agentic AI skills for Claude Code, Cursor, and Windsurf. Generate deterministic UI/UX and backend architectures.",
-    url: "https://istmx.dpdns.org/skills",
-  }
+    title: `Skills | ${SITE_NAME}`,
+    description: SKILLS_DESCRIPTION,
+    url: `${SITE_URL}/skills`,
+  },
 };
 
 export default function SkillsLayout({

@@ -63,7 +63,7 @@ export function PointerHighlight({
               width: 0,
               height: 0,
             }}
-            whileInView={{
+            animate={{
               width: dimensions.width,
               height: dimensions.height,
             }}
@@ -75,7 +75,7 @@ export function PointerHighlight({
           <motion.div
             className="pointer-events-none absolute"
             initial={{ opacity: 0 }}
-            whileInView={{
+            animate={{
               opacity: 1,
               x: dimensions.width + 4,
               y: dimensions.height + 4,

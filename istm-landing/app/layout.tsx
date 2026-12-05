@@ -1,67 +1,67 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Newsreader, Geist_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import {
+  AUTHOR_NAME,
+  AUTHOR_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  SOFTWARE_APPLICATION_SCHEMA,
+} from "@/lib/site-metadata";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-sans",
+const newsreader = Newsreader({
+  variable: "--font-secondary",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+const caveat = Caveat({
+  variable: "--font-handwriting",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://istmx.dpdns.org"),
-  title: "ISTM Skills | The Ultimate .cursorrules & CLAUDE.md Engine",
-  description: "Stop relying on AI to guess your project structure. ISTM is an AI System Design orchestrator that generates strict .cursorrules, CLAUDE.md files, and structured UI tokens to prevent context bloat.",
+  metadataBase: new URL(SITE_URL),
+  title: `${SITE_NAME} — Modular Engineering Skills for AI Agents`,
+  description: SITE_DESCRIPTION,
+  authors: [{ name: AUTHOR_NAME, url: AUTHOR_URL }],
+  applicationName: SITE_NAME,
   keywords: [
-    ".cursorrules",
-    "CLAUDE.md",
-    "Cursor rules generator",
-    "AI System Design",
-    "Architect-as-Mentor",
-    "Structured UI Systems",
-    "Context Packs", "agentic skills", "ai skills", 
-    "agentic orchestration", "orchestration engine", "zenix", "ai agents", "cursor", "windsurf", "claude code", 
-    "gemini", "cline", "roo-code", "orchestrator", "prompt engineering", "awwwards", "gsap", 
-    "react", "nextjs", "frontend architecture", "backend design", "developer tools", "dx",
-    "ui", "ux", "ui-ux", "ui/ux", "pro skill ui", "best ui", "premium ui", "design system",
-    "micro-interactions", "webgl", "threejs", "aceternity", "magic ui", "radix ui", "shadcn",
-    "framer motion", "locomotive scroll", "lenis", "smooth scrolling", "animation", "motion",
-    "god tier ui", "top tier ux", "awwward-winning", "award winning ui", "frontend",
-    "build ai coding agent with python", "open source ai coding agents", "ai agent framework", 
-    "llm-based coding assistant", "cursor vs claude code", "ai agent github", 
-    "saas development framework", "design system architecture", "atomic design methodology", 
-    "glassmorphism ui dashboards", "dark mode ui system", "wcag compliant design system",
-    "istm ai templates", "istmx ai templates", "istm nextjs templates", "istm ui components",
-    "istm skills ai framework", "istmx vs istm", "istm react template", "istm agent templates",
-    "istm developer tools", "istm coding assistant",
-    ".cursorrules alternative", "cursor rules directory", "AGENTS.md standard",
-    "claude code agents.md", "windsurf rules", "aider coding agent", "zed ai editor",
-    "roo code context", "cline mcp server", "cursor vs windsurf", "claude code vs cursor",
-    "best ai agent configuration", "model context protocol", "mcp context",
-    "awwwards level ui generator", "gsap ai coding skills", "threejs webgl ai agent",
-    "premium frontend ai architect", "ai design.md templates", "ui tokens ai generation",
-    "design system ai scaffolding", "gsap scrolltrigger ai templates", "motion physics ai rules",
-    "database schema ai architect", "nextjs fullstack ai system design", "ai code review agent",
-    "agentic debugging workflow", "ai pr generator", "agentic skills frontend", "istm-awwward-designer"
+    SITE_NAME,
+    "istmx skills",
+    "istmXSkills",
+    "AI coding agents",
+    "agentic skills",
+    "engineering skills",
   ],
-  authors: [{ name: "Aryan", url: "https://github.com/istmX" }],
   openGraph: {
-    title: "ISTM Skills Framework | Agentic Context Engine",
-    description: "The God Mode master command for the @istmx/skills ecosystem. Build premium Awwwards UI and full-stack architectures instantly.",
-    url: "https://github.com/istmX/skills",
-    siteName: "ISTM Skills",
+    title: `${SITE_NAME} | Modular Engineering Skills for AI Agents`,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ISTM Skills Framework | Agentic Context Engine",
-    description: "The ultimate Agentic Orchestration Engine for AI IDEs.",
-    creator: "@istmX",
+    title: `${SITE_NAME} | Modular Engineering Skills for AI Agents`,
+    description: SITE_DESCRIPTION,
+    creator: "@Istm_x",
   },
 };
 
@@ -71,34 +71,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} ${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${newsreader.variable} ${geistMono.variable} ${caveat.variable} antialiased`}
+    >
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="IstmXSkills skill inventory for AI agents"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              "name": "@istmx/skills",
-              "operatingSystem": "Windows, macOS, Linux",
-              "applicationCategory": "DeveloperApplication",
-              "description": "The elite AI system design engine for Cursor, Windsurf, Claude Code, and Gemini. Stop AI drift with dynamic .cursorrules, CLAUDE.md context packs, and structured UI/UX tokens that empower the Architect-as-Mentor workflow.",
-              "url": "https://istmx.dpdns.org",
-              "author": {
-                "@type": "Person",
-                "name": "Aryan",
-                "url": "https://github.com/istmX"
-              },
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-              }
-            })
+            __html: JSON.stringify(SOFTWARE_APPLICATION_SCHEMA)
           }}
         />
       </head>
-      <body className="min-h-full font-sans">
+      <body className="font-sans">
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>

@@ -1,129 +1,112 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { EditorialNavbar } from "@/components/EditorialNavbar";
+import { TitleScribbleUnderline } from "@/components/EditorialMarks";
+import { DynamicFooter } from "@/components/editorial-footer";
+import { CORE_SKILLS, WORKFLOW_OVERVIEW, type SkillDoc } from "@/lib/skills-catalog";
+import { HandDrawnBadge } from "@/components/hand-drawn-badge";
+import { WorkflowPinnedNote } from "@/components/WorkflowPinnedNote";
 
-import React, { useState } from "react";
-import Navbar from "@/features/landing/ui/Navbar";
-import Footer from "@/features/landing/ui/Footer";
-import { TextHoverEffect } from "@/components/ui/text-hover-effect";
-import { FollowerPointerCard } from "@/components/ui/following-pointer";
-import { motion, AnimatePresence } from "motion/react";
+export const metadata: Metadata = {
+  title: "All Skills | @istmx/skills",
+  description:
+    "Browse all 22 core istmx-* engineering skills and 20 istm-workflow skills.",
+  alternates: {
+    canonical: "https://skills.istmx.xyz/skills",
+  },
+};
 
-const SHOWCASE_SKILLS = [
-  { name: "/istm", category: "Orchestration", snippet: "System Router", description: "The God Mode master command. Analyzes your raw prompt and dynamically orchestrates the entire AI workflow to build your vision." },
-  { name: "/istm-architecture", category: "Orchestration", snippet: "Foundation", description: "Drafts database schemas, establishes strict constraints, and plans structural boundaries before writing a single line of code." },
-  { name: "/istm-design", category: "Frontend", snippet: "UI Tokens", description: "The core visual orchestrator. Establishes the foundational design tokens, typography, and ensures strict adherence to Awwwards aesthetics." },
-  { name: "/istm-awwward-designer", category: "Frontend", snippet: "Execution Engine", description: "The premium frontend execution engine. Consumes the design tokens to build cutting-edge React, GSAP, and WebGL experiences." },
-  { name: "/istm-animate", category: "Frontend", snippet: "Motion Physics", description: "The dedicated motion orchestrator. Handles advanced choreography, scroll-jacking timelines, and complex UI physics." },
-  { name: "/istm-system-design", category: "Backend", snippet: "Infra Router", description: "The backend orchestrator. Owns schema design, secure API routing, ORM logic, and scalable infrastructure planning." },
-  { name: "/istm-audit", category: "Workflow", snippet: "Code Review", description: "Runs a comprehensive codebase audit to gap-fill AI context and verify architectural integrity." },
-  { name: "/istm-check", category: "Workflow", snippet: "CI/CD Verify", description: "Verifies functionality against the spec and reviews logic before PR merges." },
-  { name: "/istm-craft", category: "Workflow", snippet: "Feature Architect", description: "Interviews the engineer, weighs options, and writes a detailed feature specification strictly bound to global blueprints." },
-  { name: "/istm-develop", category: "Workflow", snippet: "The Builder", description: "Turns specifications into working code. Tracks UI components and logical data layers without silently inventing load-bearing decisions." },
+const CORE_CATEGORIES: Array<SkillDoc["category"]> = [
+  "Architecture & Planning",
+  "Code Quality & TDD",
+  "Backend & Systems",
+  "Security, Ops & ML",
 ];
 
 export default function SkillsPage() {
-  const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
-
-  const toggleExpand = (idx: number) => {
-    setExpandedIdx(expandedIdx === idx ? null : idx);
-  };
-
   return (
-    <main className="relative min-h-screen w-full bg-[#0a0a0a] overflow-x-hidden">
-      <Navbar />
-      
-      <div className="w-full flex flex-col items-center pt-24 pb-32">
-        
-        {/* Massive Hero Text */}
-        <div className="w-full h-[300px] md:h-[500px] flex items-center justify-center cursor-default overflow-hidden relative z-0">
-          <div className="w-[120%] md:w-full h-full flex items-center justify-center">
-            <TextHoverEffect text="SKILLS" />
+    <main className="min-h-screen bg-background text-foreground">
+      <EditorialNavbar />
+
+      <div className="mx-auto w-full max-w-[700px] px-5 pt-8 pb-12 sm:px-8 sm:pt-12">
+        <header className="border-border border-b pb-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h1 className="font-display text-foreground relative inline-block text-2xl font-semibold tracking-tight sm:text-3xl">
+              <span>Skills</span>
+              <TitleScribbleUnderline />
+            </h1>
+            <span className="text-muted font-mono text-xs tabular-nums">
+              22 core skills + workflow suite
+            </span>
           </div>
-        </div>
-        
-        {/* Massive Typography List */}
-        <div className="w-full max-w-[90%] md:max-w-7xl px-6 flex flex-col relative z-10 mt-8">
-          {SHOWCASE_SKILLS.map((skill, idx) => {
-            const isExpanded = expandedIdx === idx;
-            
-            return (
-              <div key={idx} className="w-full group">
-                
-                {/* Desktop: Following Pointer (Hidden on Mobile) */}
-                <div className="hidden md:block w-full">
-                  <FollowerPointerCard
-                    title={
-                      <div className="flex flex-col gap-1 px-1">
-                        <span className="text-white/50 text-[10px] uppercase font-bold tracking-widest">{skill.category}</span>
-                        <span className="text-white font-mono text-xs">{skill.snippet}</span>
-                      </div>
-                    }
-                    className="w-full"
-                  >
-                    <div className="w-full py-16 border-b border-white/10 flex flex-col justify-center transition-all duration-500 ease-out group-hover:pl-20">
-                      <h2 className="text-7xl lg:text-8xl font-black font-mono tracking-tighter text-white/15 transition-all duration-500 ease-out group-hover:text-white group-hover:drop-shadow-[0_0_30px_rgba(255,255,255,0.4)]">
-                        {skill.name}
-                      </h2>
-                      <p className="mt-4 text-white/40 max-w-2xl text-lg font-medium leading-relaxed transition-all duration-500 ease-out opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0">
-                        {skill.description}
-                      </p>
-                    </div>
-                  </FollowerPointerCard>
-                </div>
+          <p className="text-muted font-secondary mt-3 text-sm italic sm:text-base">
+            Install core skills individually into{" "}
+            <code className="font-mono text-xs not-italic">.agents/skills/</code>.
+          </p>
+        </header>
 
-                {/* Mobile: Tap-to-Expand Accordion (Hidden on Desktop) */}
-                <div 
-                  className="block md:hidden w-full py-8 border-b border-white/10 cursor-pointer"
-                  onClick={() => toggleExpand(idx)}
+        <div className="divide-border divide-y">
+          <section className="border-border py-7">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <HandDrawnBadge label="Pinned" />
+                <Link
+                  href={`/docs/${WORKFLOW_OVERVIEW.slug}`}
+                  className="focus-visible:outline-accent font-display text-foreground hover:text-accent text-base font-semibold tracking-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  <div className="flex items-center justify-between w-full">
-                    <h2 className={`text-4xl sm:text-5xl font-black font-mono tracking-tighter transition-colors duration-300 ${isExpanded ? "text-white" : "text-white/40"}`}>
-                      {skill.name}
-                    </h2>
-                    <motion.div
-                      animate={{ rotate: isExpanded ? 180 : 0 }}
-                      className="text-white/40"
-                    >
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="6 9 12 15 18 9"></polyline>
-                      </svg>
-                    </motion.div>
-                  </div>
-
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-6 pb-2 flex flex-col gap-4">
-                          <div className="bg-[#111] border border-white/10 rounded-xl p-4 flex flex-col gap-2">
-                            <span className="text-[#0d74ce] text-[10px] uppercase font-bold tracking-widest font-mono">
-                              {skill.category}
-                            </span>
-                            <span className="text-white font-mono text-sm">
-                              {skill.snippet}
-                            </span>
-                          </div>
-                          <p className="text-white/60 text-sm leading-relaxed">
-                            {skill.description}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {WORKFLOW_OVERVIEW.name}
+                </Link>
+              </div>
+              <WorkflowPinnedNote />
+            </div>
+            <p className="text-muted font-secondary max-w-[62ch] text-sm leading-relaxed italic">
+              {WORKFLOW_OVERVIEW.tagline}
+            </p>
+          </section>
+          {CORE_CATEGORIES.map((category) => {
+            const items = CORE_SKILLS.filter((s) => s.category === category);
+            return (
+              <section key={category} className="py-7">
+                <div className="mb-4 flex items-baseline justify-between">
+                  <h2 className="text-muted font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
+                    {category}
+                  </h2>
+                  <span className="text-muted font-mono text-[11px] tabular-nums">
+                    {items.length} skills
+                  </span>
                 </div>
 
-              </div>
+                <div className="space-y-3">
+                  {items.map((skill) => (
+                    <Link
+                      key={skill.slug}
+                      href={`/docs/${skill.slug}`}
+                      className="border-border focus-visible:outline-accent group block border-b py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-display text-foreground group-hover:text-accent text-sm font-semibold tracking-tight transition-colors sm:text-base">
+                          {skill.name}
+                        </span>
+                        {skill.status && <HandDrawnBadge label={skill.status === "NEW" ? "New" : "Updated"} />}
+                        <code className="text-muted font-mono text-[11px]">
+                          npx @istmx/skills {skill.slug}
+                        </code>
+                      </div>
+                      <p className="text-foreground/80 mt-1.5 text-sm leading-relaxed text-pretty">
+                        {skill.tagline}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
             );
           })}
-        </div>
 
+
+        </div>
       </div>
 
-      <Footer />
+      <DynamicFooter />
     </main>
   );
 }

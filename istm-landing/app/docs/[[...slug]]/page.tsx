@@ -1,101 +1,190 @@
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
-import { MDXRemote } from 'next-mdx-remote/rsc';
-import { getAllDocs, getDocBySlug } from '@/lib/mdx';
-import Navbar from '@/features/landing/ui/Navbar';
-import Footer from '@/features/landing/ui/Footer';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { IconArrowLeft } from "@tabler/icons-react";
+import { EditorialNavbar } from "@/components/EditorialNavbar";
+import { TitleScribbleUnderline } from "@/components/EditorialMarks";
+import { DynamicFooter } from "@/components/editorial-footer";
+import { SkillToc } from "@/components/SkillToc";
+import { DocsIndexBrowser } from "@/components/DocsIndexBrowser";
+import { SkillArticleSections } from "@/components/SkillArticleSections";
+import { WorkflowSuiteArticle } from "@/components/WorkflowSuiteArticle";
+import {
+  ALL_SKILLS,
+  CORE_SKILLS,
+  WORKFLOW_SKILLS,
+  getSkillBySlug,
+  WORKFLOW_OVERVIEW,
+  type SkillDoc,
+} from "@/lib/skills-catalog";
+import { WORKFLOW_INSTALL_COMMAND } from "@/lib/workflow-catalog";
+import {
+  DOCS_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site-metadata";
 
-// Map standard HTML to our custom Awwwards-tier UI tokens
-const mdxComponents = {
-  h1: (props: any) => <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-8" {...props} />,
-  h2: (props: any) => <h2 className="text-3xl md:text-4xl font-black text-white tracking-tighter mt-16 mb-6 pb-4 border-b border-white/10" {...props} />,
-  h3: (props: any) => <h3 className="text-2xl font-bold text-white mt-10 mb-4" {...props} />,
-  p: (props: any) => <p className="text-white/70 text-lg leading-relaxed mb-6" {...props} />,
-  a: (props: any) => <a className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 decoration-white/20 transition-colors" {...props} />,
-  strong: (props: any) => <strong className="font-bold text-white" {...props} />,
-  code: (props: any) => (
-    <code className="px-1.5 py-0.5 rounded-md bg-white/10 text-emerald-400 font-mono text-sm border border-white/5" {...props} />
-  ),
-  pre: (props: any) => (
-    <pre className="p-6 rounded-xl bg-[#111] text-white/90 font-mono text-sm border border-white/10 overflow-x-auto shadow-[0_0_30px_rgba(255,255,255,0.02)] mb-8" {...props} />
-  ),
-  blockquote: (props: any) => (
-    <blockquote className="border-l-4 border-emerald-500 pl-6 py-2 my-8 bg-emerald-500/5 rounded-r-xl italic text-white/60" {...props} />
-  ),
-  ul: (props: any) => <ul className="list-disc list-outside ml-6 mb-8 text-white/70 space-y-3" {...props} />,
-  ol: (props: any) => <ol className="list-decimal list-outside ml-6 mb-8 text-white/70 space-y-3" {...props} />,
-  li: (props: any) => <li className="pl-2 leading-relaxed" {...props} />,
-};
+const SKILL_TOC = [
+  { id: "overview", label: "Overview" },
+  { id: "why-it-exists", label: "Why It Exists" },
+  { id: "core-rules", label: "Core Rules" },
+  { id: "examples", label: "Examples & CLI" },
+  { id: "package-files", label: "Package Files" },
+  { id: "details", label: "Details" },
+  { id: "links", label: "Links" },
+];
 
-export default async function DocPage(props: { params: Promise<{ slug?: string[] }> }) {
-  const allDocs = getAllDocs();
-  const params = await props.params;
-  
-  // Resolve current slug
-  const slug = params?.slug ? params.slug.join('/') : allDocs[0]?.slug;
-  
-  if (!slug) {
-    return <div className="min-h-screen bg-black text-white p-20">No documentation found.</div>;
+const SUITE_TOC = [
+  ...SKILL_TOC.slice(0, 3),
+  { id: "included-workflows", label: "Included workflows" },
+  ...SKILL_TOC.slice(3),
+];
+
+export async function generateStaticParams() {
+  return [
+    { slug: [] },
+    ...ALL_SKILLS.map((s) => ({ slug: [s.slug] })),
+    { slug: [WORKFLOW_OVERVIEW.slug] },
+  ];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}): Promise<Metadata> {
+  const resolved = await params;
+  const targetSlug = resolved.slug?.[0];
+
+  if (!targetSlug) {
+    return {
+      title: `Documentation | ${SITE_NAME}`,
+      description: DOCS_DESCRIPTION,
+      alternates: { canonical: `${SITE_URL}/docs` },
+    };
   }
-  
-  const doc = getDocBySlug(slug);
 
+  const skill = getSkillBySlug(targetSlug);
+  if (!skill) return { title: `Skill Not Found | ${SITE_NAME}` };
+
+  return {
+    title: `${skill.name} | ${SITE_NAME}`,
+    description: `${skill.tagline} ${skill.overview}`,
+    keywords: [SITE_NAME, skill.name, skill.group, skill.category, ...skill.tags],
+    alternates: { canonical: `${SITE_URL}/docs/${skill.slug}` },
+  };
+}
+
+function DocsIndexView() {
   return (
-    <main className="relative min-h-screen w-full bg-[#0a0a0a] flex flex-col selection:bg-white/20">
-      <Navbar />
-      
-      <div className="flex-1 w-full max-w-[1400px] mx-auto pt-32 px-6 pb-24 flex flex-col lg:flex-row gap-12 relative">
-        
-        {/* LEFT SIDEBAR (Navigation) */}
-        <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-32 h-fit glassmorphic p-6 rounded-2xl border border-white/5 bg-[#0a0a0a]/80 backdrop-blur-md z-20">
-          <h4 className="text-white/40 text-xs font-bold uppercase tracking-widest mb-6">Documentation</h4>
-          <nav className="flex flex-col gap-2">
-            {allDocs.map((item) => {
-              const isActive = item.slug === slug;
-              return (
-                <Link
-                  key={item.slug}
-                  href={`/docs/${item.slug}`}
-                  className={`relative px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${isActive ? 'text-white bg-white/10 border border-white/10' : 'text-white/40 hover:text-white/80'}`}
-                >
-                  <span className="relative z-10">{item.meta.title}</span>
-                </Link>
-              );
-            })}
-          </nav>
-        </aside>
-
-        {/* CENTER PANE (MDX Content) */}
-        <div className="flex-1 max-w-3xl flex flex-col">
-          <div className="flex flex-col gap-4 mb-12">
-            <div className="px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] uppercase font-bold tracking-widest w-fit">
-              {doc.meta.title}
-            </div>
-            {doc.meta.description && (
-              <p className="text-white/50 text-xl font-medium leading-relaxed mt-4">
-                {doc.meta.description}
-              </p>
-            )}
+    <main className="min-h-screen bg-background text-foreground">
+      <EditorialNavbar />
+      <div className="mx-auto w-full max-w-[700px] px-5 pt-8 pb-16 sm:px-8 sm:pt-12">
+        <header className="border-border border-b pb-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h1 className="font-display text-foreground relative inline-block text-2xl font-semibold tracking-tight sm:text-3xl">
+              <span>Documentation</span>
+              <TitleScribbleUnderline />
+            </h1>
+            <span className="text-muted font-mono text-xs tabular-nums">
+              {ALL_SKILLS.length} skills
+            </span>
           </div>
-          
-          <article className="prose prose-invert max-w-none w-full">
-            <MDXRemote source={doc.content} components={mdxComponents} />
-          </article>
-        </div>
-
+          <p className="text-muted font-secondary mt-3 text-sm italic sm:text-base">
+            Read the rules, examples, and files behind each skill.
+          </p>
+        </header>
+        <DocsIndexBrowser
+          skills={CORE_SKILLS}
+          workflowSkills={WORKFLOW_SKILLS}
+          workflowOverview={WORKFLOW_OVERVIEW}
+        />
       </div>
-
-      <Footer />
+      <DynamicFooter />
     </main>
   );
 }
 
-// Generate static params for all docs
-export async function generateStaticParams() {
-  const docs = getAllDocs();
-  return docs.map((doc) => ({
-    slug: [doc.slug],
-  }));
+function BackLink({ className = "" }: { className?: string }) {
+  return (
+    <Link
+      href="/skills"
+      className={`text-muted hover:text-accent focus-visible:outline-accent inline-flex items-center gap-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${className}`}
+    >
+      <IconArrowLeft size={13} stroke={1.8} aria-hidden="true" />
+      <span>All Skills</span>
+    </Link>
+  );
+}
+
+function ArticleHeader({ skill }: { skill: SkillDoc }) {
+  return (
+    <header className="border-border border-b pb-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h1 className="font-display text-foreground relative inline-block text-2xl font-semibold tracking-tight sm:text-3xl">
+          <span>{skill.name}</span>
+          <TitleScribbleUnderline />
+        </h1>
+        <span className="text-muted font-mono text-xs tabular-nums">
+          {skill.group} · v3.0.1
+        </span>
+      </div>
+      <p className="text-muted font-secondary mt-3 text-sm italic sm:text-base">
+        {skill.tagline}
+      </p>
+    </header>
+  );
+}
+
+export default async function SkillDocsPage({
+  params,
+}: {
+  params: Promise<{ slug?: string[] }>;
+}) {
+  const resolved = await params;
+  const targetSlug = resolved.slug?.[0];
+  if (!targetSlug) return <DocsIndexView />;
+
+  const docSkills = [...CORE_SKILLS, WORKFLOW_OVERVIEW, ...WORKFLOW_SKILLS];
+  const skillIndex = docSkills.findIndex((s) => s.slug === targetSlug);
+  if (skillIndex === -1) notFound();
+
+  const skill = docSkills[skillIndex];
+  const isSuite = skill.slug === WORKFLOW_OVERVIEW.slug;
+  const isWorkflow = skill.group === "Workflow";
+  const prevSkill = skillIndex > 0 ? docSkills[skillIndex - 1] : null;
+  const nextSkill =
+    skillIndex < docSkills.length - 1 ? docSkills[skillIndex + 1] : null;
+
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      <EditorialNavbar />
+      <div className="mx-auto flex w-full max-w-[1040px] justify-center gap-12 px-5 pt-10 pb-16 sm:px-8 sm:pt-14">
+        <aside className="hidden w-40 shrink-0 lg:block">
+          <div className="sticky top-12">
+            <BackLink />
+            <SkillToc items={isSuite ? SUITE_TOC : SKILL_TOC} />
+          </div>
+        </aside>
+
+        <article className="relative w-full min-w-0 max-w-[65ch]">
+          <div className="mb-6 lg:hidden">
+            <BackLink />
+          </div>
+          <ArticleHeader skill={skill} />
+          <SkillArticleSections
+            skill={skill}
+            prevSkill={prevSkill}
+            nextSkill={nextSkill}
+            installCommand={isWorkflow ? WORKFLOW_INSTALL_COMMAND : undefined}
+            isWorkflow={isSuite}
+            extraSection={
+              isSuite ? <WorkflowSuiteArticle workflows={WORKFLOW_SKILLS} /> : undefined
+            }
+          />
+        </article>
+      </div>
+      <DynamicFooter />
+    </main>
+  );
 }
