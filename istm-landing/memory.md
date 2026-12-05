@@ -17,6 +17,13 @@
 - Avoid card grids for skill lists in this project. The editorial row list is the established vocabulary.
 - Commands must remain selectable, so the command text is not wrapped in the copy button.
 
+### Skill usage examples
+- `lib/skill-usage.ts` holds 2-3 prompts for each of the 42 installable skills. `istm-workflow` is deliberately absent: it is an install command, not an invokable skill. The suite page explains installing once and invoking `/istm-<name>` guides.
+- Usage examples render the `/skill-name` command and the prompt inline on one line.
+
+### Removed files
+- Old demo components, unused `components/ui` primitives (only `button.tsx` is used), the entire `features/landing/` tree, `lib/mdx.ts`, and `content/docs/*.mdx` were removed. Do not reintroduce them. This cleared all prior lint errors.
+
 ### Motion
 - Do not reintroduce `whileInView`. Changelog and other products render statically; `pointer-highlight` uses `animate` on mount. GSAP ScrollTrigger code in `features/landing/` is not mounted by the current homepage.
 

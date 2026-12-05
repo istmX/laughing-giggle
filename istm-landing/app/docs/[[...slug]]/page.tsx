@@ -177,7 +177,8 @@ export default async function SkillDocsPage({
             prevSkill={prevSkill}
             nextSkill={nextSkill}
             installCommand={isWorkflow ? WORKFLOW_INSTALL_COMMAND : undefined}
-            isWorkflow={isSuite}
+            isWorkflow={isWorkflow}
+            isSuite={isSuite}
             extraSection={
               isSuite ? <WorkflowSuiteArticle workflows={WORKFLOW_SKILLS} /> : undefined
             }

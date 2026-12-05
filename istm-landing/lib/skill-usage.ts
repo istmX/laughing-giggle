@@ -174,8 +174,4 @@ export const SKILL_USAGE: Record<string, string[]> = {
     "QA this web app at mobile, tablet, and desktop widths and fix the bugs you find.",
     "Check button feedback and layout overflow at 375px, 768px, and 1440px.",
   ],
-  "istm-workflow": [
-    "Show me which workflow guide fits reviewing a pull request, then help me run it.",
-    "List the guides by phase and explain when to use each one.",
-  ],
 };

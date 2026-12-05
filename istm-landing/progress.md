@@ -1,6 +1,8 @@
 # ISTM Landing Page - Progress Tracker
 
 ## Completed Work
+- [x] Removed 32 unused files: old demo components, unused UI primitives, the old features/landing tree, lib/mdx.ts, and the old MDX docs. Lint is now clean.
+- [x] Workflow suite has no usage prompt because istm-workflow is an install command only. Individual guide pages use the suite install command and their own /skill usage prompts. Usage command and prompt now render on one line.
 - [x] Added 2-3 concrete usage examples per skill (43 entries) in Examples & CLI, each showing /skill-name and a real prompt distilled from the cloned SKILL.md files.
 - [x] llms.txt is served at /llms.txt with plain text, CORS, and a link tag; listed in robots and sitemap.
 - [x] Renamed lmm.txt to llms.txt.

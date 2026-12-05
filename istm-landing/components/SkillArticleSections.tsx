@@ -35,6 +35,7 @@ export function SkillArticleSections({
   installCommand,
   extraSection,
   isWorkflow = false,
+  isSuite = false,
 }: {
   skill: SkillDoc;
   prevSkill: SkillDoc | null;
@@ -42,6 +43,7 @@ export function SkillArticleSections({
   installCommand?: string;
   extraSection?: ReactNode;
   isWorkflow?: boolean;
+  isSuite?: boolean;
 }) {
   const install = installCommand ?? `npx @istmx/skills ${skill.slug}`;
   const details = [
@@ -81,7 +83,7 @@ export function SkillArticleSections({
       <section id="why-it-exists" className={SECTION_CLASS}>
         <h2 className={EYEBROW_CLASS}>Why It Exists</h2>
         <h3 className={HEADING_CLASS}>
-          {isWorkflow ? "Why the suite exists" : "Stopping agent drift before it starts"}
+          {isSuite ? "Why the suite exists" : "Stopping agent drift before it starts"}
         </h3>
         <p className="text-foreground/90 mt-3 max-w-[65ch] text-sm leading-relaxed text-pretty sm:text-[15px]">
           {skill.whyItExists}
@@ -111,7 +113,8 @@ export function SkillArticleSections({
             <>
               Install the whole workflow suite into your project or global{" "}
               <code className="font-mono text-xs">.agents/skills/</code>. One
-              command brings in every guide.
+              command brings in every guide. Then invoke a guide by its own
+              name, for example <code className="font-mono text-xs">/istm-review</code>.
             </>
           ) : (
             <>
@@ -126,26 +129,28 @@ export function SkillArticleSections({
           {skill.exampleOutcome}
         </p>
 
-        <div className="border-border bg-surface/50 mt-6 rounded-lg border px-4 py-3">
-          <p className="text-muted font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
-            Usage examples
-          </p>
-          <ol className="mt-3 space-y-3">
-            {SKILL_USAGE[skill.slug]?.map((prompt) => (
-              <li
-                key={prompt}
-                className="border-border border-t pt-3 first:border-0 first:pt-0"
-              >
-                <code className="text-foreground font-mono text-xs">
-                  /{skill.slug}
-                </code>
-                <p className="text-foreground/80 mt-1 max-w-[65ch] text-sm leading-relaxed text-pretty">
-                  {prompt}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        {SKILL_USAGE[skill.slug] && (
+          <div className="border-border bg-surface/50 mt-6 rounded-lg border px-4 py-3">
+            <p className="text-muted font-mono text-[11px] font-medium tracking-[0.14em] uppercase">
+              Usage examples
+            </p>
+            <ol className="mt-3 space-y-3">
+              {SKILL_USAGE[skill.slug].map((prompt) => (
+                <li
+                  key={prompt}
+                  className="border-border border-t pt-3 first:border-0 first:pt-0"
+                >
+                  <p className="text-foreground/90 max-w-[65ch] text-sm leading-relaxed text-pretty">
+                    <code className="text-foreground font-mono text-xs">
+                      /{skill.slug}
+                    </code>{" "}
+                    <span className="text-foreground/80">{prompt}</span>
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
       </section>
 
       <section id="package-files" className={SECTION_CLASS}>
